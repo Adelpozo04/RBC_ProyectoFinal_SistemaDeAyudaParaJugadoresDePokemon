@@ -18,7 +18,7 @@ from bs4 import BeautifulSoup
 from bs4.element import Tag
 from rdflib import Literal, Namespace, RDF, RDFS, URIRef, XSD
 
-import graph.dict_jerarquia as dict_jerarquia
+import hierarchy_data_extractor as dict_jerarquia
 from graph.rdf_graph_handler import RDFGraphHandler
 
 
@@ -66,6 +66,7 @@ class WikidexDataExtractor:
         self.legendary_data = {}
         self.objects_data = []
 
+    #TODO Esto va a graph_populater_pokemon
     def AddInstances(
         self,
         graph_handler: RDFGraphHandler,
@@ -109,6 +110,7 @@ class WikidexDataExtractor:
 
         return self._integrate_pokemon(graph_handler, pokemon_data, legendary_data)
 
+    #TODO Esto va a graph_populater_pokemon
     def AddObjects(
         self,
         graph_handler: RDFGraphHandler,
@@ -122,6 +124,7 @@ class WikidexDataExtractor:
         self.objects_data = self._get_objects_data()
         return self._integrate_objects(graph_handler, self.objects_data)
 
+    #TODO Esto va a graph_populater_pokemon
     def _get_objects_data(self) -> list[WikidexObjectData]:
         """Crea doce registros de prueba con nombres de dict_jerarquia."""
 
@@ -176,6 +179,7 @@ class WikidexDataExtractor:
 
         return object_data
 
+    #TODO Esto va a graph_populater_pokemon
     def _get_object_prices(self, name) -> int:
 
         objeto_listing = self.get_page_info(name)
@@ -204,6 +208,7 @@ class WikidexDataExtractor:
 
         return buy_price, sell_price
 
+    #TODO a data_html_extractor
     def get_page_html(self, page_title: str) -> str:
         """Solicita una página a la API de MediaWiki y devuelve su HTML.
 
@@ -244,6 +249,7 @@ class WikidexDataExtractor:
             )
         return page["text"]
 
+    #TODO data_processing_pokemon
     def get_page_info(self, page_title: str) -> PageDictionary:
         """Descarga una página y agrupa sus tablas HTML por encabezado."""
         html = self.get_page_html(page_title)
@@ -251,6 +257,7 @@ class WikidexDataExtractor:
         tables = soup.find_all("table")
         return self._get_page_dictionary(tables)
 
+    #TODO data_processing_pokemon
     @staticmethod
     def _change_img_for_text(table: Tag) -> Tag | None:
         """Reemplaza imágenes de una tabla por su texto alternativo disponible."""
@@ -274,6 +281,7 @@ class WikidexDataExtractor:
                 image.replace_with(text + ".")
         return table_soup.find("table")
 
+    #TODO data_processing_pokemon y data_to_df
     @staticmethod
     def _create_dataframe_and_title_from_table(
         table: Tag, html_info: Tag, index: int
@@ -302,6 +310,7 @@ class WikidexDataExtractor:
 
         return dataframe, title
 
+    #TODO data_processing_pokemon
     @staticmethod
     def _normalize_uri_name(name):
         name = str(name).strip().rstrip(".")
@@ -316,6 +325,7 @@ class WikidexDataExtractor:
 
         return name.casefold()
 
+    #TODO data_to_df
     def _get_page_dictionary(
         self, tables: Sequence[Tag]
     ) -> PageDictionary:
@@ -335,6 +345,7 @@ class WikidexDataExtractor:
 
         return page_dictionary
 
+    #TODO Esto va a graph_populater_pokemon
     def _add_types(
         self, graph_handler: RDFGraphHandler, type_data: PageDictionary
     ) -> None:
@@ -353,7 +364,7 @@ class WikidexDataExtractor:
                 (self.LOCAL[local_name], RDFS.label, Literal(local_name, lang="es"))
             )
             
-
+    #TODO Esto va a graph_populater_pokemon
     def _integrate_movements(
         self, graph_handler: RDFGraphHandler, type_data: PageDictionary 
     ) -> None:
@@ -381,9 +392,8 @@ class WikidexDataExtractor:
             self._add_potencia_to_movement(graph_handler, row, movement_uri)
             self._add_precision_to_movement(graph_handler, row, movement_uri)
             self._add_pp_to_movement(graph_handler, row, movement_uri)
-
         
-
+    #TODO Esto va a graph_populater_pokemon
     def _add_class_to_movement(
             self,
             graph_handler: RDFGraphHandler,
@@ -398,6 +408,7 @@ class WikidexDataExtractor:
             )
         )
 
+    #TODO Esto va a graph_populater_pokemon
     def _add_potencia_to_movement(
             self,
             graph_handler: RDFGraphHandler,
@@ -419,6 +430,7 @@ class WikidexDataExtractor:
             )
         )
 
+    #TODO Esto va a graph_populater_pokemon
     def _add_precision_to_movement(
             self,
             graph_handler: RDFGraphHandler,
@@ -438,6 +450,7 @@ class WikidexDataExtractor:
             )
         )
 
+    #TODO Esto va a graph_populater_pokemon
     def _add_pp_to_movement(
             self,
             graph_handler: RDFGraphHandler,
@@ -457,6 +470,7 @@ class WikidexDataExtractor:
             )
         )
 
+    #TODO Esto va a graph_populater_pokemon
     def _add_type_to_movement(
             self,
             graph_handler: RDFGraphHandler,
@@ -476,6 +490,7 @@ class WikidexDataExtractor:
                     )
                 )
 
+    #TODO Esto va a graph_populater_pokemon
     @staticmethod
     def _get_pokemon_names(
         pokemon_listing: PageDictionary, generation_name: str, limit: int
@@ -495,6 +510,7 @@ class WikidexDataExtractor:
         ]
         return names[:limit]
 
+    #TODO Esto va a graph_populater_pokemon
     def _load_or_fetch_pokemon_pages(
         self, pokemon_names: Sequence[str], cache_path: Path
     ) -> PokemonPageCache:
@@ -520,6 +536,7 @@ class WikidexDataExtractor:
             if pokemon_name in pokemon_pages
         }
 
+    #TODO Esto va a graph_populater_pokemon
     def _load_cache(self, cache_path: Path) -> PokemonPageCache:
         """Lee y valida la caché JSON; nunca deserializa objetos ejecutables."""
         if not cache_path.exists():
@@ -565,6 +582,7 @@ class WikidexDataExtractor:
 
         return pokemon_pages
 
+    #TODO Esto va a graph_populater_pokemon
     def _save_cache(self, cache_path: Path, pokemon_pages: PokemonPageCache) -> None:
         """Guarda páginas parseadas en JSON usando la representación split de pandas."""
         cache_path.parent.mkdir(parents=True, exist_ok=True)
@@ -586,6 +604,7 @@ class WikidexDataExtractor:
             encoding="utf-8",
         )
 
+    #TODO Esto va a graph_populater_pokemon
     def _integrate_pokemon(
         self,
         graph_handler: RDFGraphHandler,
@@ -623,6 +642,7 @@ class WikidexDataExtractor:
 
         return added
 
+    #TODO Esto va a graph_populater_pokemon
     def _integrate_objects(
         self,
         graph_handler: RDFGraphHandler,
@@ -712,6 +732,7 @@ class WikidexDataExtractor:
 
         return added
 
+    #TODO Esto va a graph_populater_pokemon
     @staticmethod
     def _is_legendary(
         pokemon_name: str, legendary_data: PageDictionary
@@ -734,6 +755,7 @@ class WikidexDataExtractor:
             flags=re.IGNORECASE,
         ) is not None
 
+    #TODO Esto va a graph_populater_pokemon
     def _add_generation(
         self,
         graph_handler: RDFGraphHandler,
@@ -754,7 +776,7 @@ class WikidexDataExtractor:
             )
         )
 
-
+    #TODO Esto va a graph_populater_pokemon
     def _add_preevolution(
         self,
         graph_handler: RDFGraphHandler,
@@ -785,6 +807,7 @@ class WikidexDataExtractor:
 
             return
 
+    #TODO Esto va a graph_populater_pokemon
     def _add_evolution(
         self,
         graph_handler: RDFGraphHandler,
@@ -815,6 +838,7 @@ class WikidexDataExtractor:
 
             return
 
+    #TODO Esto va a graph_populater_pokemon
     def _add_location_to_pokemon(
             self,
             graph_handler: RDFGraphHandler,
@@ -839,6 +863,7 @@ class WikidexDataExtractor:
             )
         )
 
+    #TODO Esto va a graph_populater_pokemon
     def _add_description_to_pokemon(
             self,
             graph_handler: RDFGraphHandler,
@@ -863,6 +888,7 @@ class WikidexDataExtractor:
             )
         )
 
+    #TODO Esto va a graph_populater_pokemon
     def _add_specification_to_pokemon(
             self,
             graph_handler: RDFGraphHandler,
@@ -917,7 +943,7 @@ class WikidexDataExtractor:
             )
         )
 
-
+    #TODO Esto va a graph_populater_pokemon
     def _add_types_to_pokemon(
         self,
         graph_handler: RDFGraphHandler,
@@ -941,6 +967,7 @@ class WikidexDataExtractor:
                     )
                 )
 
+    #TODO Esto va a graph_populater_pokemon
     def _add_moves_to_pokemon(
             self,
             graph_handler: RDFGraphHandler,
@@ -962,6 +989,7 @@ class WikidexDataExtractor:
                         )
                     )
 
+    #TODO Esto va a graph_populater_pokemon
     @staticmethod
     def _require_table(
         page_data: PageDictionary, title: str, pokemon_uri: URIRef
@@ -972,6 +1000,7 @@ class WikidexDataExtractor:
             raise ValueError(f"Falta la tabla {title!r} para {pokemon_uri}")
         return tables[0]
 
+    #TODO Esto va a graph_populater_pokemon
     @staticmethod
     def _require_table_without_uri(
         page_data: PageDictionary, title: str, search: str
