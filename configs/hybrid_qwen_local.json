@@ -1,0 +1,63 @@
+{
+  "name": "hybrid_qwen25_05b_local",
+  "manager": {
+    "policy": "sparql_then_vector",
+    "fallback_on_empty": true
+  },
+  "verbalizer": {
+    "exclude_predicates": ["rdfs:label", "owl:sameAs", "rdfs:comment", "owl:imports"],
+    "include_descriptions_as_facts": false,
+    "include_ontology_triples": false
+  },
+  "sparql": {
+    "mode": "rules_then_llm",
+    "max_retries": 2,
+    "include_provenance": true,
+    "validator": {
+      "check_read_only": true,
+      "block_federated_service": true,
+      "allowed_query_types": ["SELECT", "ASK"],
+      "check_syntax": true,
+      "check_prefixes": true,
+      "auto_inject_prefixes": true,
+      "check_schema": true,
+      "check_domain_compatibility": true,
+      "check_known_instances": true,
+      "check_projected_variables": true,
+      "strict_warnings": false,
+      "max_query_length": 4000,
+      "max_limit": 100
+    },
+    "prompt": {
+      "schema_mode": "compact",
+      "few_shot_k": 3,
+      "few_shot_selection": "similar",
+      "style": "direct",
+      "examples_path": "configs/sparql_examples_extended.json"
+    }
+  },
+  "vector": {
+    "backend": "tfidf",
+    "tfidf_ngram_min": 3,
+    "tfidf_ngram_max": 5,
+    "top_k_seeds": 8,
+    "max_triples": 20,
+    "min_similarity": 0.05,
+    "selection_strategy": "expand_1hop_balanced",
+    "include_provenance": true
+  },
+  "chat": {
+    "response_mode": "llm",
+    "show_sparql": true,
+    "show_provenance": true,
+    "max_facts_display": 8,
+    "max_provenance_display": 2
+  },
+  "llm": {
+    "provider": "huggingface",
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "device": "auto",
+    "temperature": 0.0,
+    "max_output_tokens": 256
+  }
+}

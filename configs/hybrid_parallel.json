@@ -1,0 +1,61 @@
+{
+  "name": "hybrid_parallel_merge",
+  "manager": {
+    "policy": "parallel_merge",
+    "fallback_on_empty": true
+  },
+  "verbalizer": {
+    "exclude_predicates": ["rdfs:label", "owl:sameAs", "rdfs:comment"],
+    "include_descriptions_as_facts": false,
+    "include_ontology_triples": false
+  },
+  "sparql": {
+    "mode": "rules_then_llm",
+    "max_retries": 2,
+    "include_provenance": true,
+    "validator": {
+      "check_read_only": true,
+      "block_federated_service": true,
+      "allowed_query_types": ["SELECT", "ASK"],
+      "check_syntax": true,
+      "check_prefixes": true,
+      "auto_inject_prefixes": true,
+      "check_schema": true,
+      "check_domain_compatibility": true,
+      "check_known_instances": true,
+      "check_projected_variables": true,
+      "strict_warnings": false,
+      "max_query_length": 4000,
+      "max_limit": 100
+    },
+    "prompt": {
+      "schema_mode": "compact",
+      "few_shot_k": 3,
+      "few_shot_selection": "similar",
+      "style": "cot",
+      "examples_path": "configs/sparql_examples.json"
+    }
+  },
+  "vector": {
+    "backend": "tfidf",
+    "top_k_seeds": 6,
+    "max_triples": 15,
+    "min_similarity": 0.05,
+    "selection_strategy": "expand_1hop_balanced",
+    "include_provenance": true
+  },
+  "chat": {
+    "response_mode": "template",
+    "show_sparql": true,
+    "show_provenance": true,
+    "max_facts_display": 6,
+    "max_provenance_display": 2
+  },
+  "llm": {
+    "provider": "disabled",
+    "model": "gemini-2.5-flash",
+    "api_key_env": "GEMINI_API_KEY",
+    "temperature": 0.0,
+    "max_output_tokens": 800
+  }
+}

@@ -1,0 +1,106 @@
+[
+  {
+    "pregunta": "¿En qué generación se introdujo Abra?",
+    "sparql": "SELECT ?generacion WHERE { local:Abra local:generacion ?generacion }"
+  },
+  {
+    "pregunta": "¿Cuál es la descripción de la Pokédex de Blastoise?",
+    "sparql": "SELECT ?descripcion WHERE { local:Blastoise local:descripcion ?descripcion }"
+  },
+  {
+    "pregunta": "¿A qué evoluciona Charmander?",
+    "sparql": "SELECT ?evolucion WHERE { local:Charmander local:evolucion ?evolucion }"
+  },
+  {
+    "pregunta": "¿Cuál es la preevolución de Alakazam?",
+    "sparql": "SELECT ?preevolucion WHERE { local:Alakazam local:preevolucion ?preevolucion }"
+  },
+  {
+    "pregunta": "¿De qué tipo elemental es el movimiento Al Ataque?",
+    "sparql": "SELECT ?tipo WHERE { local:AlAtaque local:tieneTipo ?tipo }"
+  },
+  {
+    "pregunta": "¿Qué movimientos puede aprender Diglett?",
+    "sparql": "SELECT ?movimiento WHERE { local:Diglett local:puedeAprenderMovimiento ?movimiento } ORDER BY ?movimiento"
+  },
+  {
+    "pregunta": "¿Cuántos Pokémon pueden aprender el movimiento Arañazo?",
+    "sparql": "SELECT (COUNT(DISTINCT ?p) AS ?total) WHERE { ?p local:puedeAprenderMovimiento local:Arañazo }"
+  },
+  {
+    "pregunta": "¿Qué movimientos de tipo Hielo tienen precisión igual a 100?",
+    "sparql": "SELECT ?movimiento ?precision WHERE { ?movimiento a local:MovimientoPokemon ; local:tieneTipo local:TipoHielo ; local:precision ?precision . FILTER(?precision = 100) } ORDER BY ?movimiento"
+  },
+  {
+    "pregunta": "¿Qué movimientos con 5 PP o menos existen en el grafo?",
+    "sparql": "SELECT ?movimiento ?pp WHERE { ?movimiento a local:MovimientoPokemon ; local:pp ?pp . FILTER(?pp > 0 && ?pp <= 5) } ORDER BY ASC(?pp)"
+  },
+  {
+    "pregunta": "¿Qué Pokémon de color marrón son de la primera generación?",
+    "sparql": "SELECT ?pokemon WHERE { ?p local:color ?c ; local:generacion 1 ; rdfs:label ?pokemon . FILTER(LCASE(STR(?c)) = \"marrón\") } ORDER BY ?pokemon"
+  },
+  {
+    "pregunta": "¿Cuántos Pokémon hay de color azul?",
+    "sparql": "SELECT (COUNT(?p) AS ?total) WHERE { ?p local:color ?c . FILTER(LCASE(STR(?c)) = \"azul\") }"
+  },
+  {
+    "pregunta": "¿Cuántos movimientos tienen potencia mayor o igual a 120?",
+    "sparql": "SELECT (COUNT(?m) AS ?total) WHERE { ?m a local:MovimientoPokemon ; local:potencia ?pot . FILTER(?pot >= 120) }"
+  },
+  {
+    "pregunta": "¿Cuál es el peso medio de los Pokémon?",
+    "sparql": "SELECT (AVG(?peso) AS ?pesoMedio) WHERE { ?p local:peso ?peso }"
+  },
+  {
+    "pregunta": "¿Cuál es la potencia media de los movimientos Pokémon?",
+    "sparql": "SELECT (AVG(?pot) AS ?potenciaMedia) WHERE { ?m a local:MovimientoPokemon ; local:potencia ?pot . FILTER(?pot > 0) }"
+  },
+  {
+    "pregunta": "¿Cuántos Pokémon hay de cada color en la Pokédex?",
+    "sparql": "SELECT ?color (COUNT(?p) AS ?total) WHERE { ?p local:color ?color } GROUP BY ?color ORDER BY DESC(?total)"
+  },
+  {
+    "pregunta": "¿Cuáles son los 5 movimientos con menos PP?",
+    "sparql": "SELECT ?movimiento ?pp WHERE { ?movimiento a local:MovimientoPokemon ; local:pp ?pp . FILTER(?pp > 0) } ORDER BY ASC(?pp) LIMIT 5"
+  },
+  {
+    "pregunta": "¿Cuánto cuesta un Antídoto?",
+    "sparql": "SELECT ?coste WHERE { <http://example.org/my-ontology-pokemon/objetos/Antídoto> local:coste ?coste }"
+  },
+  {
+    "pregunta": "¿Cuál es el precio de venta de un Antídoto?",
+    "sparql": "SELECT ?precioVenta WHERE { <http://example.org/my-ontology-pokemon/objetos/Antídoto> local:precioVenta ?precioVenta }"
+  },
+  {
+    "pregunta": "¿Qué objetos son repelentes?",
+    "sparql": "SELECT DISTINCT ?objeto WHERE { ?o rdf:type/rdfs:subClassOf* local:Repelente ; rdfs:label ?objeto } ORDER BY ?objeto"
+  },
+  {
+    "pregunta": "¿Qué objetos son de uso en combate?",
+    "sparql": "SELECT DISTINCT ?objeto WHERE { ?o rdf:type/rdfs:subClassOf* local:EnCombate ; rdfs:label ?objeto } ORDER BY ?objeto"
+  },
+  {
+    "pregunta": "¿Qué objetos se introdujeron en la primera generación?",
+    "sparql": "SELECT ?objeto WHERE { ?o a local:Objeto ; local:generacion 1 ; rdfs:label ?objeto } ORDER BY ?objeto"
+  },
+  {
+    "pregunta": "¿Cuántos objetos consumibles hay en total?",
+    "sparql": "SELECT (COUNT(DISTINCT ?o) AS ?total) WHERE { ?o rdf:type/rdfs:subClassOf* local:Consumible }"
+  },
+  {
+    "pregunta": "¿Cuántos objetos de tipo no consumible existen?",
+    "sparql": "SELECT (COUNT(DISTINCT ?o) AS ?total) WHERE { ?o rdf:type/rdfs:subClassOf* local:NoConsumible }"
+  },
+  {
+    "pregunta": "¿Es Blastoise un Pokémon de tipo Agua?",
+    "sparql": "ASK { local:Blastoise local:tieneTipo local:TipoAgua . }"
+  },
+  {
+    "pregunta": "¿Puede Charmander aprender Placaje?",
+    "sparql": "ASK { local:Charmander local:puedeAprenderMovimiento local:Placaje . }"
+  },
+  {
+    "pregunta": "¿Es el Antídoto un objeto para curar estados?",
+    "sparql": "ASK { <http://example.org/my-ontology-pokemon/objetos/Antídoto> a local:Estados . }"
+  }
+]

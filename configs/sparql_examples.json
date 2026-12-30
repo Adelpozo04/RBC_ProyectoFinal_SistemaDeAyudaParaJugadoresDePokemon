@@ -1,0 +1,22 @@
+[
+  {
+    "pregunta": "¿En qué generación se introdujo Abra?",
+    "sparql": "SELECT ?generacion WHERE { local:Abra local:generacion ?generacion }"
+  },
+  {
+    "pregunta": "¿A qué evoluciona Charmander?",
+    "sparql": "SELECT ?evolucion WHERE { local:Charmander local:evolucion ?evolucion }"
+  },
+  {
+    "pregunta": "¿Qué objetos son repelentes?",
+    "sparql": "SELECT DISTINCT ?objeto WHERE { ?o rdf:type/rdfs:subClassOf* local:Repelente ; rdfs:label ?objeto } ORDER BY ?objeto"
+  },
+  {
+    "pregunta": "¿Cuántos movimientos tienen potencia mayor o igual a 120?",
+    "sparql": "SELECT (COUNT(?m) AS ?total) WHERE { ?m a local:MovimientoPokemon ; local:potencia ?pot . FILTER(?pot >= 120) }"
+  },
+  {
+    "pregunta": "¿De qué tipo elemental es el movimiento Al Ataque?",
+    "sparql": "SELECT ?tipo WHERE { local:AlAtaque local:tieneTipo ?tipo }"
+  }
+]

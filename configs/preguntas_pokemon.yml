@@ -1,0 +1,509 @@
+# Conjunto de 50 preguntas de evaluación sobre el grafo Pokémon (pokemon_kg.trig).
+# Formato inspirado en questions.yml del dataset CK25 (TEXT2SPARQL) y Práctica 7:
+# pregunta en lenguaje natural + paráfrasis + consulta SPARQL de referencia.
+# La respuesta esperada (la que consideramos correcta) se obtiene ejecutando
+# la consulta de referencia sobre el grafo.
+prefijos: |
+  PREFIX local: <http://example.org/my-ontology-pokemon/>
+  PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+  PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+  PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+
+preguntas:
+  # =========================================================================
+  # FACTUAL (Q01 - Q10)
+  # =========================================================================
+  - id: Q01
+    tipo: factual
+    pregunta: "¿De qué tipo es Pikachu?"
+    parafrasis: "¿A qué tipo elemental pertenece Pikachu?"
+    sparql: |
+      SELECT ?tipo WHERE {
+        local:Pikachu local:tieneTipo ?tipo .
+      }
+
+  - id: Q02
+    tipo: factual
+    pregunta: "¿Cuánto pesa Pikachu?"
+    parafrasis: "¿Cuál es el peso en kilogramos de Pikachu?"
+    sparql: |
+      SELECT ?peso WHERE {
+        local:Pikachu local:peso ?peso .
+      }
+
+  - id: Q03
+    tipo: factual
+    pregunta: "¿Cuál es la altura de Charizard?"
+    parafrasis: "¿Cuánto mide Charizard?"
+    sparql: |
+      SELECT ?altura WHERE {
+        local:Charizard local:altura ?altura .
+      }
+
+  - id: Q04
+    tipo: factual
+    pregunta: "¿De qué color es Squirtle?"
+    parafrasis: "¿Qué color tiene registrado Squirtle en la Pokédex?"
+    sparql: |
+      SELECT ?color WHERE {
+        local:Squirtle local:color ?color .
+      }
+
+  - id: Q05
+    tipo: factual
+    pregunta: "¿Cuánto pesa Gengar?"
+    parafrasis: "¿Cuál es el peso de Gengar en kilogramos?"
+    sparql: |
+      SELECT ?peso WHERE {
+        local:Gengar local:peso ?peso .
+      }
+
+  - id: Q06
+    tipo: factual
+    pregunta: "¿Cuál es la altura de Onix?"
+    parafrasis: "¿Cuánto mide Onix en metros?"
+    sparql: |
+      SELECT ?altura WHERE {
+        local:Onix local:altura ?altura .
+      }
+
+  - id: Q07
+    tipo: factual
+    pregunta: "¿Cuál es la potencia del movimiento Impactrueno?"
+    parafrasis: "¿Qué daño base tiene el ataque Impactrueno?"
+    sparql: |
+      SELECT ?potencia WHERE {
+        local:Impactrueno local:potencia ?potencia .
+      }
+
+  - id: Q08
+    tipo: factual
+    pregunta: "¿Cuál es la precisión del movimiento Lanzallamas?"
+    parafrasis: "¿Qué probabilidad de acierto tiene Lanzallamas?"
+    sparql: |
+      SELECT ?precision WHERE {
+        local:Lanzallamas local:precision ?precision .
+      }
+
+  - id: Q09
+    tipo: factual
+    pregunta: "¿Cuántos PP tiene el movimiento Destructor?"
+    parafrasis: "¿Cuántas veces se puede usar Destructor antes de curar?"
+    sparql: |
+      SELECT ?pp WHERE {
+        local:Destructor local:pp ?pp .
+      }
+
+  - id: Q10
+    tipo: factual
+    pregunta: "¿De qué clase es el movimiento Surf?"
+    parafrasis: "¿A qué categoría de movimiento pertenece Surf?"
+    sparql: |
+      SELECT ?clase WHERE {
+        local:Surf local:claseMovimiento ?clase .
+      }
+
+  # =========================================================================
+  # LISTA (Q11 - Q17)
+  # =========================================================================
+  - id: Q11
+    tipo: lista
+    pregunta: "¿Qué objetos son Poké Balls básicas?"
+    parafrasis: "Enumera las Poké Balls de categoría básica."
+    sparql: |
+      SELECT ?objeto WHERE {
+        ?o a local:PokeballBasicas ; rdfs:label ?objeto .
+      } ORDER BY ?objeto
+
+  - id: Q12
+    tipo: lista
+    pregunta: "¿Qué objetos son Poké Balls únicas?"
+    parafrasis: "Lista todas las Poké Balls de tipo único."
+    sparql: |
+      SELECT ?objeto WHERE {
+        ?o a local:PokeballUnicas ; rdfs:label ?objeto .
+      } ORDER BY ?objeto
+
+  - id: Q13
+    tipo: lista
+    pregunta: "¿Qué objetos son Poké Balls de Bonguris?"
+    parafrasis: "Enumera todas las Poké Balls fabricadas con Bonguris."
+    sparql: |
+      SELECT ?objeto WHERE {
+        ?o a local:Bonguris ; rdfs:label ?objeto .
+      } ORDER BY ?objeto
+
+  - id: Q14
+    tipo: lista
+    pregunta: "¿Qué objetos sirven para revivir Pokémon?"
+    parafrasis: "Lista los objetos de la categoría Revivir."
+    sparql: |
+      SELECT ?objeto WHERE {
+        ?o a local:Revivir ; rdfs:label ?objeto .
+      } ORDER BY ?objeto
+
+  - id: Q15
+    tipo: lista
+    pregunta: "¿Qué objetos son aumentos en combate?"
+    parafrasis: "Enumera todos los objetos de la categoría Aumentos."
+    sparql: |
+      SELECT ?objeto WHERE {
+        ?o a local:Aumentos ; rdfs:label ?objeto .
+      } ORDER BY ?objeto
+
+  - id: Q16
+    tipo: lista
+    pregunta: "¿Qué objetos curan problemas de estado?"
+    parafrasis: "Lista los objetos de la categoría Estados."
+    sparql: |
+      SELECT ?objeto WHERE {
+        ?o a local:Estados ; rdfs:label ?objeto .
+      } ORDER BY ?objeto
+
+  - id: Q17
+    tipo: lista
+    pregunta: "¿Qué Pokémon son de color amarillo?"
+    parafrasis: "Enumera los Pokémon cuyo color en la Pokédex es amarillo."
+    sparql: |
+      SELECT ?pokemon WHERE {
+        ?p local:color ?c ; rdfs:label ?pokemon .
+        FILTER(LCASE(STR(?c)) = "amarillo")
+      } ORDER BY ?pokemon
+
+  # =========================================================================
+  # RECUENTO (Q18 - Q23)
+  # =========================================================================
+  - id: Q18
+    tipo: recuento
+    pregunta: "¿Cuántos Pokémon de tipo Fuego hay en el grafo?"
+    parafrasis: "¿Cuál es el número total de Pokémon que tienen tipo Fuego?"
+    sparql: |
+      SELECT (COUNT(DISTINCT ?p) AS ?total) WHERE {
+        ?p rdf:type/rdfs:subClassOf* local:PocketMonster ;
+           local:tieneTipo local:TipoFuego .
+      }
+
+  - id: Q19
+    tipo: recuento
+    pregunta: "¿Cuántos Pokémon de tipo Agua hay en el grafo?"
+    parafrasis: "¿Cuál es el número total de Pokémon de tipo Agua registrados?"
+    sparql: |
+      SELECT (COUNT(DISTINCT ?p) AS ?total) WHERE {
+        ?p rdf:type/rdfs:subClassOf* local:PocketMonster ;
+           local:tieneTipo local:TipoAgua .
+      }
+
+  - id: Q20
+    tipo: recuento
+    pregunta: "¿Cuántos Pokémon de tipo Planta hay en el grafo?"
+    parafrasis: "¿Cuántos Pokémon pertenecen al tipo elemental Planta?"
+    sparql: |
+      SELECT (COUNT(DISTINCT ?p) AS ?total) WHERE {
+        ?p rdf:type/rdfs:subClassOf* local:PocketMonster ;
+           local:tieneTipo local:TipoPlanta .
+      }
+
+  - id: Q21
+    tipo: recuento
+    pregunta: "¿Cuántos objetos de recuperación de PS existen?"
+    parafrasis: "¿Cuántas medicinas sirven para restaurar PS?"
+    sparql: |
+      SELECT (COUNT(DISTINCT ?o) AS ?total) WHERE {
+        ?o rdf:type/rdfs:subClassOf* local:PS .
+      }
+
+  - id: Q22
+    tipo: recuento
+    pregunta: "¿Cuántas Poké Balls hay en total en el grafo?"
+    parafrasis: "¿Cuál es el número total de objetos que pertenecen a la categoría Poké Ball?"
+    sparql: |
+      SELECT (COUNT(DISTINCT ?o) AS ?total) WHERE {
+        ?o rdf:type/rdfs:subClassOf* local:Pokeball .
+      }
+
+  - id: Q23
+    tipo: recuento
+    pregunta: "¿Cuántos movimientos puede aprender Bulbasaur?"
+    parafrasis: "¿Cuál es el total de ataques que aprende Bulbasaur subiendo de nivel?"
+    sparql: |
+      SELECT (COUNT(?m) AS ?total) WHERE {
+        local:Bulbasaur local:puedeAprenderMovimiento ?m .
+      }
+
+  # =========================================================================
+  # AGREGACIÓN (Q24 - Q27)
+  # =========================================================================
+  - id: Q24
+    tipo: agregación
+    pregunta: "¿Cuántos movimientos hay de cada clase?"
+    parafrasis: "Haz un recuento de movimientos Pokémon agrupados por clase."
+    sparql: |
+      SELECT ?clase (COUNT(?m) AS ?total) WHERE {
+        ?m a local:MovimientoPokemon ; local:claseMovimiento ?clase .
+      } GROUP BY ?clase ORDER BY DESC(?total)
+
+  - id: Q25
+    tipo: agregación
+    pregunta: "¿Cuántos objetos se introdujeron en cada generación?"
+    parafrasis: "Agrupa los objetos por generación e indica cuántos hay en cada una."
+    sparql: |
+      SELECT ?generacion (COUNT(?o) AS ?total) WHERE {
+        ?o a local:Objeto ; local:generacion ?generacion .
+      } GROUP BY ?generacion ORDER BY ?generacion
+
+  - id: Q26
+    tipo: agregación
+    pregunta: "¿Cuántos Pokémon hay de cada tipo elemental?"
+    parafrasis: "Haz un conteo de Pokémon por cada tipo elemental."
+    sparql: |
+      SELECT ?tipo (COUNT(DISTINCT ?p) AS ?total) WHERE {
+        ?p rdf:type/rdfs:subClassOf* local:PocketMonster ;
+           local:tieneTipo ?tipo .
+        ?tipo a local:TipoElemental .
+      } GROUP BY ?tipo ORDER BY DESC(?total)
+
+  - id: Q27
+    tipo: agregación
+    pregunta: "¿Cuántos movimientos hay de cada tipo elemental?"
+    parafrasis: "Agrupa los movimientos Pokémon por tipo elemental e indica el total de cada uno."
+    sparql: |
+      SELECT ?tipo (COUNT(DISTINCT ?m) AS ?total) WHERE {
+        ?m a local:MovimientoPokemon ;
+           local:tieneTipo ?tipo .
+        ?tipo a local:TipoElemental .
+      } GROUP BY ?tipo ORDER BY DESC(?total)
+
+  # =========================================================================
+  # MULTI-SALTO (Q28 - Q34)
+  # =========================================================================
+  - id: Q28
+    tipo: multi-salto
+    pregunta: "¿Qué movimientos de tipo Eléctrico aprende Pikachu y cuál es su potencia?"
+    parafrasis: "Lista los ataques eléctricos que puede aprender Pikachu junto con su potencia."
+    sparql: |
+      SELECT ?movimiento ?potencia WHERE {
+        local:Pikachu local:puedeAprenderMovimiento ?movimiento .
+        ?movimiento local:tieneTipo local:TipoEléctrico ;
+                    local:potencia ?potencia .
+      } ORDER BY DESC(?potencia)
+
+  - id: Q29
+    tipo: multi-salto
+    pregunta: "¿Qué movimientos de tipo Fuego aprende Charizard y cuál es su potencia?"
+    parafrasis: "Enumera los ataques de tipo Fuego que puede aprender Charizard con su daño base."
+    sparql: |
+      SELECT ?movimiento ?potencia WHERE {
+        local:Charizard local:puedeAprenderMovimiento ?movimiento .
+        ?movimiento local:tieneTipo local:TipoFuego ;
+                    local:potencia ?potencia .
+      } ORDER BY DESC(?potencia)
+
+  - id: Q30
+    tipo: multi-salto
+    pregunta: "¿Qué movimientos de tipo Fuego tienen una potencia superior a 100?"
+    parafrasis: "Enumera los ataques de tipo Fuego cuyo daño base supera 100."
+    sparql: |
+      SELECT ?movimiento ?potencia WHERE {
+        ?movimiento a local:MovimientoPokemon ;
+                    local:tieneTipo local:TipoFuego ;
+                    local:potencia ?potencia .
+        FILTER(?potencia > 100)
+      } ORDER BY DESC(?potencia)
+
+  - id: Q31
+    tipo: multi-salto
+    pregunta: "¿Qué movimientos de tipo Psíquico tienen una potencia superior a 100?"
+    parafrasis: "Lista los ataques psíquicos con potencia mayor que 100."
+    sparql: |
+      SELECT ?movimiento ?potencia WHERE {
+        ?movimiento a local:MovimientoPokemon ;
+                    local:tieneTipo local:TipoPsíquico ;
+                    local:potencia ?potencia .
+        FILTER(?potencia > 100)
+      } ORDER BY DESC(?potencia)
+
+  - id: Q32
+    tipo: multi-salto
+    pregunta: "¿Qué movimientos de tipo Agua tienen una potencia superior a 100?"
+    parafrasis: "Enumera los ataques de tipo Agua cuyo daño base es mayor de 100."
+    sparql: |
+      SELECT ?movimiento ?potencia WHERE {
+        ?movimiento a local:MovimientoPokemon ;
+                    local:tieneTipo local:TipoAgua ;
+                    local:potencia ?potencia .
+        FILTER(?potencia > 100)
+      } ORDER BY DESC(?potencia)
+
+  - id: Q33
+    tipo: multi-salto
+    pregunta: "¿Qué Pokémon comparten algún tipo elemental con Pikachu?"
+    parafrasis: "Lista los Pokémon distintos de Pikachu que tienen su mismo tipo."
+    sparql: |
+      SELECT DISTINCT ?pokemon WHERE {
+        local:Pikachu local:tieneTipo ?t .
+        ?p local:tieneTipo ?t ; rdfs:label ?pokemon .
+        FILTER(?p != local:Pikachu)
+      } ORDER BY ?pokemon
+
+  - id: Q34
+    tipo: multi-salto
+    pregunta: "¿Qué Pokémon pueden aprender el movimiento Surf?"
+    parafrasis: "Enumera los Pokémon que tienen Surf entre sus movimientos."
+    sparql: |
+      SELECT DISTINCT ?pokemon WHERE {
+        ?p local:puedeAprenderMovimiento local:Surf ; rdfs:label ?pokemon .
+      } ORDER BY ?pokemon
+
+  # =========================================================================
+  # COMPARACIÓN (Q35 - Q40) — todas verificadas sin empates en el límite
+  # =========================================================================
+  - id: Q35
+    tipo: comparación
+    pregunta: "¿Cuáles son los 5 Pokémon más pesados?"
+    parafrasis: "¿Qué cinco Pokémon tienen el mayor peso?"
+    sparql: |
+      SELECT ?pokemon ?peso WHERE {
+        ?p local:peso ?peso ; rdfs:label ?pokemon .
+      } ORDER BY DESC(?peso) LIMIT 5
+
+  - id: Q36
+    tipo: comparación
+    pregunta: "¿Cuáles son los 3 Pokémon más altos?"
+    parafrasis: "¿Qué tres Pokémon tienen la mayor altura?"
+    sparql: |
+      SELECT ?pokemon ?altura WHERE {
+        ?p local:altura ?altura ; rdfs:label ?pokemon .
+      } ORDER BY DESC(?altura) LIMIT 3
+
+  - id: Q37
+    tipo: comparación
+    pregunta: "¿Cuáles son los 3 Pokémon más ligeros?"
+    parafrasis: "¿Qué tres Pokémon tienen el menor peso?"
+    sparql: |
+      SELECT ?pokemon ?peso WHERE {
+        ?p local:peso ?peso ; rdfs:label ?pokemon .
+      } ORDER BY ASC(?peso) LIMIT 3
+
+  - id: Q38
+    tipo: comparación
+    pregunta: "¿Cuál es el movimiento más potente del grafo?"
+    parafrasis: "¿Qué ataque Pokémon tiene el mayor daño base de todos?"
+    sparql: |
+      SELECT ?movimiento ?potencia WHERE {
+        ?movimiento a local:MovimientoPokemon ;
+                    local:potencia ?potencia .
+      } ORDER BY DESC(?potencia) LIMIT 1
+
+  - id: Q39
+    tipo: comparación
+    pregunta: "¿Cuáles son los 3 Pokémon de tipo Roca más pesados?"
+    parafrasis: "¿Qué tres Pokémon de tipo Roca tienen el mayor peso?"
+    sparql: |
+      SELECT ?pokemon ?peso WHERE {
+        ?p local:tieneTipo local:TipoRoca ;
+           local:peso ?peso ; rdfs:label ?pokemon .
+      } ORDER BY DESC(?peso) LIMIT 3
+
+  - id: Q40
+    tipo: comparación
+    pregunta: "¿Qué Pokémon pesan más de 200 kg?"
+    parafrasis: "Lista los Pokémon cuyo peso supera los 200 kilogramos junto con su peso."
+    sparql: |
+      SELECT ?pokemon ?peso WHERE {
+        ?p local:peso ?peso ; rdfs:label ?pokemon .
+        FILTER(?peso > 200)
+      } ORDER BY DESC(?peso)
+
+  # =========================================================================
+  # BOOLEANA (Q41 - Q45)
+  # =========================================================================
+  - id: Q41
+    tipo: booleana
+    pregunta: "¿Puede Pikachu aprender el movimiento Impactrueno?"
+    parafrasis: "¿Está Impactrueno entre los ataques que aprende Pikachu?"
+    sparql: |
+      ASK {
+        local:Pikachu local:puedeAprenderMovimiento local:Impactrueno .
+      }
+
+  - id: Q42
+    tipo: booleana
+    pregunta: "¿Es Charizard un Pokémon de tipo Fuego?"
+    parafrasis: "¿Tiene Charizard el tipo elemental Fuego?"
+    sparql: |
+      ASK {
+        local:Charizard local:tieneTipo local:TipoFuego .
+      }
+
+  - id: Q43
+    tipo: booleana
+    pregunta: "¿Es la Master Ball una Poké Ball única?"
+    parafrasis: "¿Pertenece la Master Ball a la categoría de Poké Balls únicas?"
+    sparql: |
+      ASK {
+        <http://example.org/my-ontology-pokemon/objetos/MasterBall> a local:PokeballUnicas .
+      }
+
+  - id: Q44
+    tipo: booleana
+    pregunta: "¿Es Pikachu un Pokémon legendario?"
+    parafrasis: "¿Está Pikachu clasificado como Pokémon legendario?"
+    sparql: |
+      ASK {
+        local:Pikachu a local:PokemonLegendario .
+      }
+
+  - id: Q45
+    tipo: booleana
+    pregunta: "¿Tiene el movimiento Lanzallamas una potencia superior a 100?"
+    parafrasis: "¿Supera los 100 puntos de daño base el ataque Lanzallamas?"
+    sparql: |
+      ASK {
+        local:Lanzallamas local:potencia ?p .
+        FILTER(?p > 100)
+      }
+
+  # =========================================================================
+  # PROCEDENCIA (Q46 - Q48)
+  # =========================================================================
+  - id: Q46
+    tipo: procedencia
+    pregunta: "¿Para qué sirve una Ultra Ball?"
+    parafrasis: "¿Cuál es la descripción del objeto Ultra Ball?"
+    sparql: |
+      SELECT ?descripcion WHERE {
+        <http://example.org/my-ontology-pokemon/objetos/UltraBall> local:descripcion ?descripcion .
+      }
+
+  - id: Q47
+    tipo: procedencia
+    pregunta: "¿Para qué sirve una Poción?"
+    parafrasis: "¿Cuál es la descripción del objeto Poción?"
+    sparql: |
+      SELECT ?descripcion WHERE {
+        <http://example.org/my-ontology-pokemon/objetos/Poción> local:descripcion ?descripcion .
+      }
+
+  - id: Q48
+    tipo: procedencia
+    pregunta: "¿Dónde se puede localizar a Pikachu?"
+    parafrasis: "¿Cuál es la localización registrada de Pikachu en el grafo?"
+    sparql: |
+      SELECT ?localizacion WHERE {
+        local:Pikachu local:location ?localizacion .
+      }
+
+  # =========================================================================
+  # GLOBAL (Q49 - Q50) — sin consulta SPARQL exacta (sensemaking global)
+  # =========================================================================
+  - id: Q49
+    tipo: global
+    pregunta: "¿Qué grandes familias de entidades y relaciones cubre este grafo de conocimiento Pokémon?"
+    parafrasis: "Resume de forma general qué información contiene la base de conocimiento de Pokémon."
+    sparql: null
+
+  - id: Q50
+    tipo: global
+    pregunta: "¿Cómo está organizada la jerarquía de objetos en la ontología Pokémon?"
+    parafrasis: "Explica a grandes rasgos cómo se clasifican los objetos dentro del grafo."
+    sparql: null

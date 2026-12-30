@@ -1,0 +1,38 @@
+{
+  "name": "vector_embeddings_balanced",
+  "manager": {
+    "policy": "vector_only",
+    "fallback_on_empty": false
+  },
+  "verbalizer": {
+    "exclude_predicates": ["rdfs:label", "owl:sameAs", "rdfs:comment"],
+    "include_descriptions_as_facts": false,
+    "include_ontology_triples": false
+  },
+  "sparql": {
+    "mode": "rules_only"
+  },
+  "vector": {
+    "backend": "sentence_transformer",
+    "model_name": "paraphrase-multilingual-MiniLM-L12-v2",
+    "top_k_seeds": 8,
+    "max_triples": 25,
+    "min_similarity": 0.3,
+    "selection_strategy": "expand_1hop_balanced",
+    "include_provenance": true
+  },
+  "chat": {
+    "response_mode": "template",
+    "show_sparql": false,
+    "show_provenance": true,
+    "max_facts_display": 8,
+    "max_provenance_display": 2
+  },
+  "llm": {
+    "provider": "disabled",
+    "model": "gemini-2.5-flash",
+    "api_key_env": "GEMINI_API_KEY",
+    "temperature": 0.0,
+    "max_output_tokens": 800
+  }
+}
