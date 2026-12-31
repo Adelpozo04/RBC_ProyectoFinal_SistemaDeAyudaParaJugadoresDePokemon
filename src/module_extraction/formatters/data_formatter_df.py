@@ -13,27 +13,25 @@ LOGGER = logging.getLogger(__name__)
 
 class DataFormatterDf():
 
-    def format_data(
-        self, tables: Sequence[Tag], titles: Sequence[str]
-    ) -> PageDictionary:
+    def format_data(self, data: list[tuple[Tag, str]]):
         """Parsea tablas y las agrupa por título, conservando títulos repetidos."""
+
         page_dictionary: PageDictionary = {}
         
-        for index, table in enumerate(tables):
+        for index, data in enumerate(data):
 
-            dataframe, title = self._create_dataframe_and_title_from_table(
-                table, index
+            dataframe = self._create_dataframe_from_table(
+                data[0], index
             )
-            if dataframe is not None and not dataframe.empty and title:
-                page_dictionary.setdefault(title, []).append(dataframe)
+            if dataframe is not None and not dataframe.empty:
+                page_dictionary.setdefault(data[1], []).append(dataframe)
 
         return page_dictionary
 
     @staticmethod
-    def _create_dataframe_and_title_from_table(
-        table: Tag, index: int
-    ) -> tuple[pd.DataFrame | None, str | None]:
+    def _create_dataframe_from_table(table: Tag, index: int, title: str) -> pd.DataFrame:
         """Convierte una tabla en DataFrame y busca su encabezado HTML."""
+        
         try:
             dataframes = pd.read_html(
                 StringIO(str(table)),
@@ -41,18 +39,7 @@ class DataFormatterDf():
             )
             dataframe = dataframes[0]
         except (IndexError, ValueError) as error:
-            LOGGER.warning("No se pudo procesar la tabla %d: %s", index, error)
-            return None, None
+            LOGGER.warning("No se pudo procesar la tabla %d con nombre %s: %s", index, title, error)
+            return None
 
-        heading = html_info.find_previous(
-            ["h1", "h2", "h3", "h4", "h5", "h6"]
-        )
-        if heading is not None:
-            title = heading.get_text(" ", strip=True)
-            title = title.replace(" [ editar código | editar ]", "")
-        elif dataframe.astype(str).eq("Pronunciación").any().any() or dataframe.astype(str).eq("Compra:").any().any():
-            title = "Ficha"
-        else:
-            title = f"Tabla {index}"
-
-        return dataframe, title
+        return dataframe

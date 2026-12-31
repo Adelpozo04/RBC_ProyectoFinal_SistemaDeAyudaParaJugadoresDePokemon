@@ -4,8 +4,6 @@ import unicodedata
 from bs4 import BeautifulSoup
 from bs4.element import Tag
 
-
-
 class DataProcessingUtils():
     """ Clase con metodos de ayuda para el establecimiento de distintos patrones de datos para su procesado en especifico"""
 
