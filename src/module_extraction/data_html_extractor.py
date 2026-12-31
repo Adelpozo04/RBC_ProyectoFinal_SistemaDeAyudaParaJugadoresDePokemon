@@ -2,7 +2,7 @@ import requests
 import time
 
 class DataHtmlExtractor:
-    """Descarga los datos de una wiki en formato de html."""
+    """Descarga los datos de una wiki en formato de html. De momento solo sirve para Wikidex"""
 
     API_URL: str = "https://www.wikidex.net/api.php"
     REQUEST_TIMEOUT: int = 30
