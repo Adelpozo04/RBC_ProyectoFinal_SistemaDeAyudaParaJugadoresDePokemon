@@ -6,14 +6,35 @@ class HtmlHandler():
     Clase encargada del manejo de html mediante el uso de la libreria de BeautifulSoup
     """
 
-    
+    def get_elements_by_type(self, html: str, tag: str):
+        """
+        Metodo encargado de obtener un conjunto de elementos dado el tipo que tienen
 
-    def get_element(self, html: str, tag: str):
+        Parametros:
+            - html: html de la web en formato texto, que sera parseado y sobre el que se buscaran los elementos
+            - tag: tipo de elemento que queremos buscar
+
+        Devuelve:
+            Lista de Tags con los distintos elementos de ese tipo que se han encontrado
+        """
 
         soup = BeautifulSoup(html, "html.parser")
         return soup.find_all(tag)
 
-    def get_element(self, html: str, tag: str, name: str):
+    def get_element_by_heading(self, html: str, tag: str, name: str):
+        """
+        Metodo encargado de obtener un elemento de un tipo concreto dado el cabezal que lo engloba
+
+        Parametros:
+            - html: html de la web en formato texto, que sera parseado y sobre el que se buscaran los elementos
+            - tag: tipo de elemento que queremos buscar
+            - name: nombre de la cabecera que contiene el elemento que buscamos
+
+        Devuelve:
+            Tag del primer elemento del tipo concreto que hemos encontrado en el cabezal especificado.
+
+        **Nota** Puede ser ampliado para permitir la obtención todos los elementos del tipo concreto bajo dicho cabezal
+        """
 
         soup = BeautifulSoup(html, "html.parser")
 
@@ -50,4 +71,31 @@ class HtmlHandler():
             return elements[counter]
         else:
             return None
+
+    def get_element_by_content(self, html: str, tag: str, content: str):
+        """
+        Metodo encargado de obtener un elemento de un tipo concreto dado un contenido dentro suyo o de sus elementos hijos
+
+        Parametros:
+            - html: html de la web en formato texto, que sera parseado y sobre el que se buscaran los elementos
+            - tag: tipo de elemento que queremos buscar
+            - content: contenido que debe aparecer dentro del elemento buscado o alguno de sus hijos
+
+        Devuelve:
+            Tag del primer elemento del tipo concreto que hemos encontrado con el contenido especificado.
+
+        **Nota** Puede ser ampliado para permitir la obtención todos los elementos del tipo concreto bajo dicho cabezal
+        """
+
+        soup = BeautifulSoup(html, "html.parser")
+
+        #El propio get_text del elemento hace la busqueda en todas las etiquetas que tenga dentro
+        table = soup.find(
+            lambda element: (
+                element.name == tag
+                and content in element.get_text(" ", strip=True)
+            )
+        )
+
+        return table
 

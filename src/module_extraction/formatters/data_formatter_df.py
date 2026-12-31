@@ -31,9 +31,8 @@ class DataFormatterDf(DataFormatter):
         Devuelve:
         Diccionario cuyas keys son los titulos que se haya establecido al elemento y cuyo values son los elementos formateados a
         dataframes
-        
         """
-
+        
         page_dictionary: PageDictionary = {}
         
         for index, data in enumerate(data):

@@ -1,5 +1,6 @@
 from data_html_extractor import DataHtmlExtractor
 from.utils.html_handler import HtmlHandler
+from formatters.data_formatter_df import DataFormatterDf
 
 class DataExtractionManager():
     """
@@ -13,6 +14,7 @@ class DataExtractionManager():
 
     data_extractor: DataHtmlExtractor
     html_handler: HtmlHandler
+    data_formatter: DataFormatterDf
 
     def __init__(self):
         self.data_extractor = DataHtmlExtractor()
@@ -23,13 +25,13 @@ class DataExtractionManager():
 
         #Tomado de elementos especificos
 
-        evolucion = self.html_handler.getElement(html, "table", "Evolución")
+        evolucion = self.html_handler.get_element_by_heading(html, "table", "Evolución")
         #html_procesado_evolucion = procesado_tabla_tipoA(evolucion, config...)
 
-        evolucion = self.html_handler.getElement(html, "table", "Tipos")
+        tipos = self.html_handler.get_element_by_heading(html, "table", "Tipos")
         #html_procesado_tipos = procesado_tabla_tipoA(evolucion, config...)
 
-        evolucion = self.html_handler.getElement(html, "table", "Descripción Pokédex")
+        ficha = self.html_handler.get_element_by_content(html, "table", "Pronunciación")
         #html_procesado_descripcion = procesado_tabla_tipoB(evolucion, config...)
 
         #dict_formatos = {}
