@@ -37,11 +37,12 @@ class DataProcessingUtils():
         return structure_soup.find()
 
     #TODO, hacer las llamadas con 'sup' y con 'i'
-    def delete_structure_elements(structure: Tag, type: str):
+    def delete_structure_elements(structure: Tag, types: list[str]):
         structure_soup = BeautifulSoup(str(structure), "html.parser")
-        
-        for ref in structure_soup.find_all([type]):
-            ref.decompose()
+
+        for type in types:
+            for ref in structure_soup.find_all([type]):
+                ref.decompose()
 
     def normalize_uri_name(name):
             name = str(name).strip().rstrip(".")
